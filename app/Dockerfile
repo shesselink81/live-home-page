@@ -7,6 +7,8 @@ COPY . .
 RUN npm run build && mkdir -p /app/public
 
 FROM node:26-alpine AS runner
+# Security updates for the Alpine base (node image is often behind)
+RUN apk upgrade --no-cache
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=4000 \
