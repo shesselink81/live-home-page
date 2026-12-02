@@ -6,6 +6,8 @@ COPY . .
 RUN npm run build
 
 FROM node:26-alpine AS runner
+# Security updates for the Alpine base (node image is often behind)
+RUN apk upgrade --no-cache
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app/package.json ./
