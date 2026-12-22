@@ -124,11 +124,13 @@ Use `/mcp` in Claude Code to access these tools once the MCP containers are runn
 
 
 
+
+
 <!-- cloude-code-toolbox:mcp-skills-awareness-begin -->
 
 ### MCP & Skills awareness (Claude Code ToolBox)
 
-_Last synced: 2026-11-22T04:26:03.395Z._
+_Last synced: 2026-12-22T16:44:26.021Z._
 
 - **Full report:** `.claude/cloude-code-toolbox-mcp-skills-awareness.md` in this workspace (auto-overwritten on each scan). Use it as ground truth for configured servers and skill folders.
 - **MCP:** For **live tools** in Claude Code, enable the matching server via `/mcp`. Servers are configured in `~/.claude.json` (user) and `.mcp.json` (project).
@@ -137,14 +139,9 @@ _Last synced: 2026-11-22T04:26:03.395Z._
 
 #### Workspace MCP
 
-- `d:\Users\Sander\repos\unifi-ai\.mcp.json` _(workspace: unifi-ai)_ — _servers defined_
+- `d:\Users\Sander\repos\live-home-page\.mcp.json` _(workspace: live-home-page)_ — _file missing_
 
-| Server id | Kind | Detail |
-|-----------|------|--------|
-| cloudflare-api | http | https://mcp.cloudflare.com/mcp?codemode=false |
-| unifi-local | http | http://localhost:3000/mcp |
-| unifi-cloud | http | http://localhost:3001/mcp |
-| home-assistant | http | http://localhost:8086/mcp |
+_No active workspace servers in mcp.json._
 
 #### User MCP
 
@@ -154,7 +151,6 @@ _Last synced: 2026-11-22T04:26:03.395Z._
 |-----------|------|--------|
 | context7 | http | https://mcp.context7.com/mcp |
 | github | http | https://api.githubcopilot.com/mcp |
-| MCP_DOCKER | stdio | docker mcp gateway run --profile ai_coding |
 | kubernetes-mcp-server | stdio | cmd /c npx -y kubernetes-mcp-server@latest --config D:/Users/Sander/repos/unifi-ai/config/kubernetes-mcp-server.toml |
 
 #### Project skills
@@ -166,6 +162,7 @@ _None found (or no workspace open)._
 _None found._
 
 <!-- cloude-code-toolbox:mcp-skills-awareness-end -->
+
 
 
 
