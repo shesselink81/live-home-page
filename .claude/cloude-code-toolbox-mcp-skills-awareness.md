@@ -1,6 +1,10 @@
 # Claude Code ToolBox — MCP & Skills awareness
 
+<<<<<<< HEAD
 _Generated: 2026-12-22T16:44:26.008Z_
+=======
+_Generated: 2026-12-22T18:39:08.962Z_
+>>>>>>> 87fd415c6b68751a5374b0148db0bb6af750c06e
 
 ## How to use this report
 
@@ -27,7 +31,10 @@ _No active workspace servers in mcp.json._
 |-----------|------|--------|
 | context7 | http | https://mcp.context7.com/mcp |
 | github | http | https://api.githubcopilot.com/mcp |
+<<<<<<< HEAD
 | kubernetes-mcp-server | stdio | cmd /c npx -y kubernetes-mcp-server@latest --config D:/Users/Sander/repos/unifi-ai/config/kubernetes-mcp-server.toml |
+=======
+>>>>>>> 87fd415c6b68751a5374b0148db0bb6af750c06e
 
 ## Skills (local `SKILL.md` folders)
 
