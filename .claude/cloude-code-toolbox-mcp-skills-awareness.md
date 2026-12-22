@@ -1,6 +1,6 @@
 # Claude Code ToolBox — MCP & Skills awareness
 
-_Generated: 2026-12-19T02:14:01.070Z_
+_Generated: 2026-12-22T18:39:08.962Z_
 
 ## How to use this report
 
@@ -32,7 +32,6 @@ Workspace `mcp.json` _(folder: unifi-ai)_
 |-----------|------|--------|
 | context7 | http | https://mcp.context7.com/mcp |
 | github | http | https://api.githubcopilot.com/mcp |
-| kubernetes-mcp-server | stdio | cmd /c npx -y kubernetes-mcp-server@latest --config D:/Users/Sander/repos/unifi-ai/config/kubernetes-mcp-server.toml |
 
 ## Skills (local `SKILL.md` folders)
 
