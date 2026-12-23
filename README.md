@@ -248,6 +248,17 @@ Use `existingSecret` to supply API keys from a pre-created Secret (keys: `local-
 
 The chart mirrors every env var described in this README as a `values.yaml` field — see the comments in `helm/live-home-page/values.yaml` for the full list (`appTitle`, `mcp.*`, `cloudflare.*`, `backend.*`, `db.*`, `metrics.*`, `network.allowedNetworks`, `homeLinks.links`, `sso.*`). It can also attach existing Traefik `Middleware` CRDs to the exposed route via `traefik.middlewares` — see [Attaching Traefik middleware](./helm/live-home-page/README.md#attaching-traefik-middleware) in the chart README.
 
+## Automatic Node updates
+
+`.github/workflows/node-update.yml` checks Docker Hub every day for a newer `node:X.Y.Z-alpine` image within the pinned major version. If there is one, it updates the Dockerfiles, builds and smoke-tests both images, bumps the patch versions in `tag.ps1` and `Chart.yaml`, commits and tags `main`, and publishes the images and then the chart. Everything on `main` at that moment is part of the release.
+
+- **Test without releasing:** run **Update Node** from the Actions tab with `dry_run` on (the default).
+- **Failed after the tag was pushed:** use **Re-run failed jobs** on that run.
+- **New major version:** change the pin in the three Dockerfiles by hand. `app/Dockerfile.dev` uses another registry and is not updated.
+- **Turn off / on:** `gh workflow disable node-update.yml` / `gh workflow enable node-update.yml`. GitHub also disables the schedule after 60 days without repository activity.
+
+Run `git pull` before releasing by hand, because the workflow changes the version in `tag.ps1`.
+
 ## Project structure
 
 ```

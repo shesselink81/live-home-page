@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'helm/**'
+  workflow_dispatch:   # Started by node-update.yml, on the tag
 
 jobs:
   release:
