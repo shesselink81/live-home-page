@@ -126,20 +126,13 @@ Use `/mcp` in Claude Code to access these tools once the MCP containers are runn
 
 
 
-<<<<<<< HEAD
-=======
 
 
->>>>>>> 87fd415c6b68751a5374b0148db0bb6af750c06e
 <!-- cloude-code-toolbox:mcp-skills-awareness-begin -->
 
 ### MCP & Skills awareness (Claude Code ToolBox)
 
-<<<<<<< HEAD
-_Last synced: 2026-12-22T16:44:26.021Z._
-=======
 _Last synced: 2026-12-22T18:39:08.972Z._
->>>>>>> 87fd415c6b68751a5374b0148db0bb6af750c06e
 
 - **Full report:** `.claude/cloude-code-toolbox-mcp-skills-awareness.md` in this workspace (auto-overwritten on each scan). Use it as ground truth for configured servers and skill folders.
 - **MCP:** For **live tools** in Claude Code, enable the matching server via `/mcp`. Servers are configured in `~/.claude.json` (user) and `.mcp.json` (project).
@@ -160,10 +153,6 @@ _No active workspace servers in mcp.json._
 |-----------|------|--------|
 | context7 | http | https://mcp.context7.com/mcp |
 | github | http | https://api.githubcopilot.com/mcp |
-<<<<<<< HEAD
-| kubernetes-mcp-server | stdio | cmd /c npx -y kubernetes-mcp-server@latest --config D:/Users/Sander/repos/unifi-ai/config/kubernetes-mcp-server.toml |
-=======
->>>>>>> 87fd415c6b68751a5374b0148db0bb6af750c06e
 
 #### Project skills
 
