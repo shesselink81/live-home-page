@@ -1,0 +1,88 @@
+name: Update Node
+
+# Releases a new version when Docker Hub has a newer Node image (same major).
+# Publishing the chart deploys it wherever Flux/Helm follows the 1.x range.
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and test only, do not release
+        type: boolean
+        default: true
+
+concurrency:
+  group: node-update
+
+permissions: {}
+
+jobs:
+  update:
+    name: Update and test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      released: ${{ steps.push.outputs.released }}
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Look for a newer Node image
+        id: bump
+        run: bash .github/scripts/bump-node.sh
+
+      - name: Build images
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          docker build --pull -t frontend:test ./app
+          docker build --pull -t backend:test ./backend
+
+      - name: Smoke test
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          NODE: ${{ steps.bump.outputs.node }}
+        run: bash .github/scripts/smoke-test.sh frontend:test backend:test "$NODE"
+
+      - name: Commit and tag
+        id: push
+        if: steps.bump.outputs.changed == 'true' && !inputs.dry_run && github.ref == 'refs/heads/main'
+        env:
+          NODE: ${{ steps.bump.outputs.node }}
+          TAG: ${{ steps.bump.outputs.tag }}
+          CHART: ${{ steps.bump.outputs.chart }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Node $NODE: release $TAG, chart $CHART"
+          git tag -a "$TAG" -m "Release version ${TAG#v}"
+          git push --atomic origin HEAD:main "$TAG"
+          echo "released=true" >>"$GITHUB_OUTPUT"
+
+  # Pushes made with GITHUB_TOKEN don't trigger workflows, so start them here.
+  # Images first: the chart must never point at images that don't exist.
+  # If this job fails, use "Re-run failed jobs" to finish the release.
+  release:
+    name: Publish images and chart
+    needs: update
+    if: needs.update.outputs.released == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.update.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.update.outputs.tag }}
+
+      - name: Build and push images
+        run: bash .github/scripts/run-workflow.sh release.yml "$TAG"
+
+      - name: Publish chart
+        run: bash .github/scripts/run-workflow.sh chart-release.yml "$TAG"

@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
-FROM node:26-alpine AS builder
+FROM node:26.15.0-alpine AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 COPY . .
 RUN npm run build && mkdir -p /app/public
 
-FROM node:26-alpine AS runner
+FROM node:26.15.0-alpine AS runner
 # Security updates for the Alpine base (node image is often behind)
 RUN apk upgrade --no-cache
 WORKDIR /app
